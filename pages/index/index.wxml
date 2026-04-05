@@ -1,0 +1,58 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 地图区域 -->
+  <map id="myMap"
+    longitude="113.30807"
+    latitude="23.3329"
+    scale="17"
+    markers="{{markers}}"
+    bindmarkertap="onMarkerTap"
+    style="width: 100%; height: 100vh;">
+  </map>
+  
+  <!-- 图例说明 -->
+  <view class="legend">
+    <view class="legend-title">📍 A村设施图例</view>
+    <view class="legend-item"><view class="color-dot" style="background: #FF6B6B;"></view>政务</view>
+    <view class="legend-item"><view class="color-dot" style="background: #4ECDC4;"></view>教育</view>
+    <view class="legend-item"><view class="color-dot" style="background: #FFD93D;"></view>医疗</view>
+    <view class="legend-item"><view class="color-dot" style="background: #9B59B6;"></view>文化</view>
+    <view class="legend-item"><view class="color-dot" style="background: #95E77E;"></view>农业</view>
+    <view class="legend-item"><view class="color-dot" style="background: #F7B731;"></view>工业</view>
+    <view class="legend-item"><view class="color-dot" style="background: #45AAF2;"></view>水域</view>
+    <view class="legend-item"><view class="color-dot" style="background: #FFB347;"></view>商业</view>
+  </view>
+  
+  <!-- 详情卡片 - 包含3D建筑图片 -->
+  <view class="detail-card" wx:if="{{showDetail}}">
+    <view class="card-header">
+      <view class="header-left">
+        <view class="category-tag" style="background: {{currentMarker.color}}"></view>
+        <text class="facility-name">{{currentMarker.name}}</text>
+      </view>
+      <text class="close-btn" bindtap="closeDetail">✕</text>
+    </view>
+    
+    <!-- 3D建筑图片区域 -->
+    <image class="building-3d" src="{{currentMarker.image}}" mode="aspectFit"></image>
+    
+    <view class="card-content">
+      <view class="info-row">
+        <text class="info-label">👤 负责人</text>
+        <text class="info-value">{{currentMarker.manager}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">📋 详情</text>
+        <text class="info-value">{{currentMarker.description}}</text>
+      </view>
+      <view class="info-row" wx:if="{{currentMarker.products}}">
+        <text class="info-label">🌾 产业</text>
+        <text class="info-value">{{currentMarker.products}}</text>
+      </view>
+      <view class="info-row" wx:if="{{currentMarker.hours}}">
+        <text class="info-label">⏰ 时间</text>
+        <text class="info-value">{{currentMarker.hours}}</text>
+      </view>
+    </view>
+  </view>
+</view>
